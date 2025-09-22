@@ -1,0 +1,793 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AOF</title>
+  <meta name="description"
+    content="AOF — desenvolvemos sites e produtos digitais com foco em performance, design e SEO. Transforme sua empresa com sites personalizados." />
+  <meta name="keywords"
+    content="sites personalizados, criação de sites, landing pages, desenvolvimento web, SEO, AOF, AllOfSolutions" />
+  <meta name="robots" content="index,follow" />
+  <link rel="canonical" href="https://www.allofsolutions.com.br/" />
+  <link rel="stylesheet" href="style.css">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Transforme sua empresa com sites personalizados | AOF" />
+  <meta property="og:description"
+    content="Comece agora mesmo a mudar sua empresa com um site profissional, rápido e otimizado para SEO." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="./assets/infinito-aof.png" />
+  <meta property="og:locale" content="pt_BR" />
+
+  <!-- Schema.org (JSON-LD) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "AOF (AllOfSolutions)",
+    "url": "https://www.allofsolutions.com.br/",
+    "logo": "./assets/logo-aof.png",
+    "sameAs": ["https://instagram.com/allofsolutions","mailto:allofsolutions@gmail.com","tel:+5581985206275"]
+  }
+  </script>
+
+  <!-- Fonts -->
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Exo+2:ital,wght@1,800&display=swap"
+    rel="stylesheet">
+
+  <!-- Tailwind CSS CDN -->
+  <link href="./src/output.css" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { inter: ['Inter', 'ui-sans-serif', 'system-ui'], exo: ['Exo 2', 'Inter', 'sans-serif'] },
+          colors: {
+            ink: '#0B0E14',
+            subtle: '#84868A'
+          },
+          backgroundImage: {
+            'aof-gradient': ''
+          },
+          boxShadow: {
+            'glow': '0 0 40px rgba(49,103,252,0.25)'
+          },
+          backgroundImage: {
+            'aof-gradient': 'linear-gradient(90deg, #2A77FD 0%, #3167FC 50%, #375CFB 100%)'
+          },
+        }
+      }
+    }
+  </script>
+
+  <link rel="icon" type="image/png" href="./assets/favicon.png" />
+  <style>
+    :root {
+      color-scheme: dark;
+      scroll-behavior: smooth;
+    }
+
+    html,
+    body {
+      height: 100%;
+    }
+
+    /* scroll suave para âncoras */
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: #0B0E14;
+    }
+
+    .edge-fade {
+      position: relative;
+    }
+
+    .edge-fade::before,
+    .edge-fade::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 80px;
+      pointer-events: none;
+      z-index: 10;
+    }
+
+    .edge-fade::before {
+      left: 0;
+      background: linear-gradient(to right, rgba(11, 14, 20, 1), rgba(11, 14, 20, 0));
+    }
+
+    .edge-fade::after {
+      right: 0;
+      background: linear-gradient(to left, rgba(11, 14, 20, 1), rgba(11, 14, 20, 0));
+    }
+
+    /* Marquee */
+    @keyframes marquee {
+      from {
+        transform: translateX(0)
+      }
+
+      to {
+        transform: translateX(-50%)
+      }
+    }
+
+    .marquee {
+      display: flex;
+      width: 200%;
+      animation: marquee 28s linear infinite;
+    }
+
+    .marquee:hover {
+      animation-play-state: paused;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .marquee {
+        animation: none;
+        transform: translateX(0)
+      }
+    }
+  </style>
+</head>
+
+<body class="font-inter text-white selection:bg-blue-500/30">
+  <!-- Header -->
+  <header class="sticky top-0 z-50">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        <!-- Logo -->
+        <a href="#" class="flex items-center gap-2 group" aria-label="AOF — Início">
+          <img src="./assets/logo-aof.png" alt="Logo AOF" class="h-26 w-24" />
+        </a>
+
+        <!-- Desktop Nav -->
+        <nav class="hidden md:flex items-center gap-8" aria-label="primária">
+          <a href="#servicos" class="text-sm text-white/80 hover:text-white transition">Serviços</a>
+          <a href="#cases" class="text-sm text-white/80 hover:text-white transition">Cases</a>
+          <a href="#depoimentos" class="text-sm text-white/80 hover:text-white transition">Depoimentos</a>
+          <a href="#metodologia" class="text-sm text-white/80 hover:text-white transition">Metodologia</a>
+          <a href="https://wa.me/5581985206275?text=Desejo%20fazer%20meu%20projeto."
+            class="text-sm text-white/80 hover:text-white transition">Contato</a>
+        </nav>
+
+        <!-- CTA -->
+        <div class="hidden md:block">
+          <a href="https://wa.me/5581985206275?text=Desejo%20fazer%20meu%20projeto." target="_blank"
+            class="inline-flex items-center justify-center bg-aof-gradient shadow-glow text-sm font-semibold px-5 py-2 rounded-[50px] hover:opacity-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-400/60 transition bg-linear-[90deg,#2A77FD_0%,#3167FC_50%,#375CFB_100%]">
+            Começar projeto
+          </a>
+        </div>
+
+        <!-- Mobile menu button -->
+        <button
+          class="md:hidden inline-flex h-9 w-9 items-center justify-center rounded-lg hover:bg-white/5 focus:outline-none focus:ring-2 focus:ring-white/20"
+          id="mobileBtn" aria-expanded="false" aria-controls="mobileNav">
+          <span class="sr-only">Abrir menu</span>
+          <svg width="22" height="22" fill="none" stroke="currentColor" class="opacity-80">
+            <path stroke-linecap="round" stroke-width="2" d="M3 6h16M3 11h16M3 16h16" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Mobile Nav -->
+      <div id="mobileNav" class="md:hidden hidden pb-4">
+        <nav class="grid gap-2 pt-3" aria-label="primária móvel">
+          <a href="#servicos" class="px-3 py-2 rounded-lg hover:bg-white/5">Serviços</a>
+          <a href="#cases" class="px-3 py-2 rounded-lg hover:bg-white/5">Cases</a>
+          <a href="#depoimentos" class="px-3 py-2 rounded-lg hover:bg-white/5">Depoimentos</a>
+          <a href="#metodologia" class="px-3 py-2 rounded-lg hover:bg-white/5">Metodologia</a>
+          <a href="https://wa.me/5581985206275?text=Desejo%20fazer%20meu%20projeto."
+            class="px-3 py-2 rounded-lg hover:bg-white/5">Contato</a>
+          <a href="https://wa.me/5581985206275?text=Desejo%20fazer%20meu%20projeto."
+            class="mt-2 inline-flex w-max items-center justify-center bg-aof-gradient shadow-glow text-sm font-semibold px-5 py-2 rounded-[50px] bg-linear-[90deg,#2A77FD_0%,#3167FC_50%,#375CFB_100%]"
+            target="_blank">Começar projeto</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="relative overflow-hidden">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16 lg:py-28 grid lg:grid-cols-2 gap-10 items-center">
+        <!-- Copy -->
+        <div>
+          <h1 class="text-4xl sm:text-5xl font-extrabold tracking-tight leading-tight">
+            <span class="block">Transforme sua <span
+                class="text-transparent bg-aof-gradient bg-clip-text">empresa</span></span>
+            <span class="block mt-2">com sites personalizados</span>
+          </h1>
+          <p class="mt-4 text-base sm:text-lg text-subtle">Comece agora mesmo a mudar sua empresa</p>
+
+          <div class="mt-8 flex items-center gap-3">
+            <a href="https://wa.me/5581985206275?text=Desejo%20fazer%20meu%20projeto." target="_blank"
+              class="inline-flex items-center justify-center bg-aof-gradient shadow-glow text-sm font-semibold px-6 py-3 rounded-[50px] hover:opacity-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-400/60 transition bg-linear-[90deg,#2A77FD_0%,#3167FC_50%,#375CFB_100%]">
+              Começar projeto
+            </a>
+            <a href="#servicos"
+              class="inline-flex items-center justify-center text-sm font-semibold px-6 py-3 rounded-[50px] border border-white/15 text-white/90 hover:border-white/40 hover:text-white transition">
+              Ver nossos serviços
+            </a>
+          </div>
+        </div>
+
+        <!-- Image -->
+        <div class="relative">
+          <img src="./assets/infinito-aof.png" alt="Símbolo infinito representando todas as soluções AOF"
+            class="w-full max-w-2xl mx-auto select-none pointer-events-none" loading="eager" />
+        </div>
+      </div>
+    </section>
+
+    <!-- Clientes -->
+    <section id="clientes" class="py-10 sm:py-14">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <h2 class="sr-only">Clientes</h2>
+      </div>
+
+      <!-- Carousel -->
+      <!-- <div class="edge-fade">
+        <div class="overflow-hidden">
+          <div class="marquee">
+            <ul class="flex items-center gap-8 w-1/2 px-8 opacity-90">
+              <li><img src="./assets/logo-bespoke.svg" alt="Cliente: Bespoke" class="h-10 w-auto opacity-80" loading="lazy"></li>
+              <li><img src="./assets/logo-aqu-rio.svg" alt="Cliente: Aquário" class="h-10 w-auto opacity-80" loading="lazy"></li>
+              <li><img src="./assets/logo-mermaid.svg" alt="Cliente: Mermaid" class="h-10 w-auto opacity-80" loading="lazy"></li>
+              <li><img src="./assets/logo-realcredito.svg" alt="Cliente: RealCredito" class="h-10 w-auto opacity-80" loading="lazy"></li>
+              <li><img src="./assets/logo-dt-media.svg" alt="Cliente: DT Media" class="h-10 w-auto opacity-80" loading="lazy"></li>
+              <li><img src="./assets/logo-pecs.svg" alt="Cliente: Pecs" class="h-10 w-auto opacity-80" loading="lazy"></li>
+              <li><img src="./assets/logo-elevate.svg" alt="Cliente: Elevate" class="h-10 w-auto opacity-80" loading="lazy"></li>
+              <li><img src="./assets/logo-kogui.svg" alt="Cliente: Kogui" class="h-10 w-auto opacity-80" loading="lazy"></li>
+              <li><img src="./assets/logo-sanpay.svg" alt="Cliente: Sanpay" class="h-10 w-auto opacity-80" loading="lazy"></li>
+              <li><img src="./assets/logo-clarify.svg" alt="Cliente: Clarify" class="h-10 w-auto opacity-80" loading="lazy"></li>
+            </ul>
+            <ul class="flex items-center gap-8 w-1/2 px-8 opacity-90" aria-hidden="true">
+              <li><img src="./assets/logo-bespoke.svg" alt="" class="h-10 w-auto opacity-80" loading="lazy"></li>
+              <li><img src="./assets/logo-aqu-rio.svg" alt="" class="h-10 w-auto opacity-80" loading="lazy"></li>
+              <li><img src="./assets/logo-mermaid.svg" alt="" class="h-10 w-auto opacity-80" loading="lazy"></li>
+              <li><img src="./assets/logo-realcredito.svg" alt="" class="h-10 w-auto opacity-80" loading="lazy"></li>
+              <li><img src="./assets/logo-dt-media.svg" alt="" class="h-10 w-auto opacity-80" loading="lazy"></li>
+              <li><img src="./assets/logo-pecs.svg" alt="" class="h-10 w-auto opacity-80" loading="lazy"></li>
+              <li><img src="./assets/logo-elevate.svg" alt="" class="h-10 w-auto opacity-80" loading="lazy"></li>
+              <li><img src="./assets/logo-kogui.svg" alt="" class="h-10 w-auto opacity-80" loading="lazy"></li>
+              <li><img src="./assets/logo-sanpay.svg" alt="" class="h-10 w-auto opacity-80" loading="lazy"></li>
+              <li><img src="./assets/logo-clarify.svg" alt="" class="h-10 w-auto opacity-80" loading="lazy"></li>
+            </ul>
+          </div>
+        </div>
+      </div> -->
+    </section>
+
+    <!-- Serviços -->
+    <section id="servicos" class="py-20 sm:py-24 bg-[#F3F5F7]">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 text-slate-900">
+        <span
+          class="inline-flex items-center text-sm text-slate-700 border border-slate-300/70 rounded-full px-3 py-1 bg-white">Serviços</span>
+
+        <h2 class="mt-4 text-[48px] leading-tight font-normal text-[rgba(5,0,10,.7)]">
+          Websites com foco em <br class="hidden sm:block">
+          <strong class="font-semibold">experiência, design e tecnologia</strong><span class="text-[#3167FC]">.</span>
+        </h2>
+
+        <div class="mt-10 grid gap-6 sm:gap-7 md:grid-cols-3">
+          <article class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm hover:shadow-md transition">
+            <div class="inline-flex h-10 w-10 items-center justify-center rounded-full bg-[#3167FC]/10 mb-4">
+              <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="#3167FC" stroke-width="1.8">
+                <path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Z" />
+                <path d="M2 12h20M12 2c2.5 2.8 4 6.2 4 10s-1.5 7.2-4 10M12 2C9.5 4.8 8 8.2 8 12s1.5 7.2 4 10" />
+              </svg>
+            </div>
+            <h3 class="text-[22px] font-semibold">Sistemas online</h3>
+            <p class="mt-2 text-base text-slate-600">O sistema da sua empresa totalmente personalizável para atender
+              suas necessidades.</p>
+          </article>
+
+          <article class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm hover:shadow-md transition">
+            <div class="inline-flex h-10 w-10 items-center justify-center rounded-full bg-[#3167FC]/10 mb-4">
+              <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="#3167FC" stroke-width="1.8">
+                <rect x="4" y="5" width="16" height="12" rx="1.5" />
+                <path d="M8 9h8M8 13h5" />
+              </svg>
+            </div>
+            <h3 class="text-[22px] font-semibold">Landing Pages</h3>
+            <p class="mt-2 text-base text-slate-600">Aumente suas vendas com páginas de alta conversão, pensadas
+              estrategicamente para convencer seus clientes.</p>
+          </article>
+
+          <article class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm hover:shadow-md transition">
+            <div class="inline-flex h-10 w-10 items-center justify-center rounded-full bg-[#3167FC]/10 mb-4">
+              <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="#3167FC" stroke-width="1.8">
+                <path d="M3 5h18M3 12h18M3 19h18" />
+                <path d="M8 5v14M16 5v14" />
+              </svg>
+            </div>
+            <h3 class="text-[22px] font-semibold">Codificação web</h3>
+            <p class="mt-2 text-base text-slate-600">Codificamos seu website com tecnologias modernas para máxima
+              eficiência em velocidade, otimização e SEO.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Confiabilidade -->
+    <section id="confiabilidade" class="relative overflow-hidden py-24 sm:py-28 text-center text-white">
+      <div class="absolute inset-0 -z-10">
+        <div class="absolute inset-0" style="background:
+           radial-gradient(120% 70% at 50% 0%, rgba(49,103,252,0.55) 0%, rgba(49,103,252,0.30) 25%, rgba(49,103,252,0.10) 45%, transparent 60%),
+           linear-gradient(180deg,#1d3f86 0%, #0f213f 45%, #000 100%);">
+        </div>
+      </div>
+
+      <canvas id="confettiCanvas" class="absolute inset-0 -z-0 pointer-events-none opacity-60"></canvas>
+
+      <div class="relative mx-auto max-w-4xl px-4 sm:px-6">
+        <span
+          class="inline-flex items-center justify-center rounded-full border border-white/20 bg-white/10 backdrop-blur text-sm text-white px-4 py-1.5">Confiabilidade</span>
+
+        <h2 class="mt-6 text-[52px] leading-tight font-bold">
+          Mais de <span style="color:#98BDFF;">2 anos</span><br class="hidden sm:block"> desenvolvendo sistemas para
+          empresas.
+        </h2>
+
+        <p class="mt-6 text-lg text-white/90">
+          Somos especialistas no desenvolvimento de <strong>Sites e Sistemas</strong>,<br class="hidden sm:block">
+          nossas soluções atendem as necessidades e demandas específicas e por isso ajudamos empresários de
+          <strong>diversos setores</strong>.
+        </p>
+      </div>
+    </section>
+
+    <!-- Cases -->
+    <section id="cases" class="py-20 sm:py-24 bg-black">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 text-white">
+        <span
+          class="inline-flex items-center text-sm text-white/80 border border-white/15 rounded-full px-3 py-1">Cases</span>
+
+        <h2 class="mt-4 text-[48px] leading-tight font-light">
+          Design e estratégia para <br class="hidden sm:block"><strong class="font-semibold">posicionar sua empresa no
+            digital.</strong>
+        </h2>
+
+        <div class="mt-10 grid gap-8 xl:gap-[10rem] lg:grid-cols-3">
+          <a href="https://officecontadores.com" target="_blank" rel="noopener"
+            class="group block focus:outline-none focus-visible:ring-2 focus-visible:ring-white/30 rounded-2xl">
+            <div class="relative w-[416px] h-[416px] rounded-2xl overflow-hidden"
+              style="background: linear-gradient(180deg,#2B5FBB 0%, #142B55 100%);">
+              <div class="absolute top-6 bottom-0 right-0 w-[90%]">
+                <div class="relative h-full rounded-tl-[10px]">
+                  <img src="./assets/case-office.png" alt="Office Cont"
+                    class="h-full w-full object-cover object-top select-none pointer-events-none rounded-tl-[10px]" />
+                  <div
+                    class="pointer-events-none absolute inset-0 rounded-tl-[10px] border-t-[10px] border-l-[10px] border-black/10 -top-[10px] -left-[10px]">
+                  </div>
+                </div>
+              </div>
+            </div>
+            <h3 class="mt-5 text-[32px] font-normal text-[#FFFEFF] ">Office Cont</h3>
+            <p class="mt-2 text-base text-[#FFFEFF]/70 max-w-[416px]">Landing page para escritório de contabilidade com
+              foco em credibilidade e captação.</p>
+          </a>
+
+          <!-- Case 2 -->
+          <a href="https://studiumhamburgueria.com/" target="_blank" rel="noopener"
+            class="group block focus:outline-none focus-visible:ring-2 focus-visible:ring-white/30 rounded-2xl">
+            <div class="relative w-[416px] h-[416px] rounded-2xl overflow-hidden"
+              style="background: linear-gradient(180deg,#81312F 0%, #481B19 100%);">
+              <div class="absolute top-6 bottom-0 right-0 w-[90%]">
+                <div class="relative h-full rounded-tl-[10px]">
+                  <img src="./assets/case-studium.png" alt="Studium Hamburgueria"
+                    class="h-full w-full object-cover object-top select-none pointer-events-none rounded-tl-[10px]" />
+                  <div
+                    class="pointer-events-none absolute inset-0 rounded-tl-[10px] border-t-[10px] border-l-[10px] border-black/10 -top-[10px] -left-[10px]">
+                  </div>
+                </div>
+              </div>
+            </div>
+            <h3 class="mt-5 text-[32px] font-normal text-[#FFFEFF] min-w-max ">Studium Hamburgueria
+            </h3>
+            <p class="mt-2 text-base text-[#FFFEFF]/70 max-w-[500px]">Site que uniu experiência, atendimento e
+              facilidade para pedidos e reservas.</p>
+          </a>
+
+          <!-- Case 3 -->
+          <a href="https://soracoescariri.com.br/" target="_blank" rel="noopener"
+            class="group block focus:outline-none focus-visible:ring-2 focus-visible:ring-white/30 rounded-2xl">
+            <div class="relative w-[416px] h-[416px] rounded-2xl overflow-hidden"
+              style="background: linear-gradient(180deg,#317565 0%, #1D433A 100%);">
+              <div class="absolute top-6 bottom-0 right-0 w-[90%]">
+                <div class="relative h-full rounded-tl-[10px]">
+                  <img src="./assets/case-racoes.png" alt="Só Rações Cariri"
+                    class="h-full w-full object-cover object-top select-none pointer-events-none rounded-tl-[10px]" />
+                  <div
+                    class="pointer-events-none absolute inset-0 rounded-tl-[10px] border-t-[10px] border-l-[10px] border-black/10 -top-[10px] -left-[10px]">
+                  </div>
+                </div>
+              </div>
+            </div>
+            <h3 class="mt-5 text-[32px] font-normal text-[#FFFEFF] ">Só Rações Cariri</h3>
+            <p class="mt-2 text-base text-[#FFFEFF]/70 max-w-[416px]">Sistema de vendas e controle de produtos com foco
+              em agilidade no atendimento.</p>
+          </a>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Comparação (Metodologia) -->
+    <section id="metodologia" class="py-20 sm:py-24 bg-black">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <h2 class="text-[38px] sm:text-[44px] leading-[1.15] font-bold text-white text-center max-w-5xl mx-auto">
+          Se você investe em <span class="text-[#98BDFF]">sistema</span> e não vê retorno,
+          <br>o problema está na <span class="text-[#98BDFF]">estrutura</span> e não no <span
+            class="text-[#98BDFF]">método</span>.
+        </h2>
+
+        <div class="mt-10 grid gap-8 lg:grid-cols-2">
+          <!-- Esquerda -->
+          <div>
+            <h3 class="text-lg font-bold text-white mb-5">Problemas que você enfrenta:</h3>
+            <ul class="space-y-4">
+              <li class="rounded-lg border border-[#EF4444]/80 px-5 py-4">
+                <div class="flex items-center gap-3 text-white">
+                  <span class="inline-flex h-4 w-4 rounded-full bg-white border-2 border-[#EF4444]"></span>
+                  <span>Excesso de dados que confunde e atrasa decisões.</span>
+                </div>
+              </li>
+              <li class="rounded-lg border border-[#EF4444]/80 px-5 py-4">
+                <div class="flex items-center gap-3 text-white">
+                  <span class="inline-flex h-4 w-4 rounded-full bg-white border-2 border-[#EF4444]"></span>
+                  <span>Aprender o sistema exige tempo e vários treinamentos.</span>
+                </div>
+              </li>
+              <li class="rounded-lg border border-[#EF4444]/80 px-5 py-4">
+                <div class="flex items-center gap-3 text-white">
+                  <span class="inline-flex h-4 w-4 rounded-full bg-white border-2 border-[#EF4444]"></span>
+                  <span>Não se ajusta ao seu processo; você é quem se ajusta.</span>
+                </div>
+              </li>
+              <li class="rounded-lg border border-[#EF4444]/80 px-5 py-4">
+                <div class="flex items-center gap-3 text-white">
+                  <span class="inline-flex h-4 w-4 rounded-full bg-white border-2 border-[#EF4444]"></span>
+                  <span>Suporte com demoras constantes nas respostas.</span>
+                </div>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Direita -->
+          <div class="rounded-3xl p-6 sm:p-8 border border-white/10"
+            style="background: linear-gradient(135deg,#1C4383 0%, #0D1C3D 100%);">
+            <div class="flex items-center gap-3 text-white">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M12 3a6 6 0 0 0-3.2 11.1c.44.28.7.78.7 1.3V17h5v-1.6c0-.52.26-1.02.7-1.3A6 6 0 0 0 12 3Z"
+                  stroke="#FFD54A" stroke-width="1.6" />
+                <path d="M9 20h6M10 22h4" stroke="#FFD54A" stroke-width="1.6" stroke-linecap="round" />
+              </svg>
+              <h3 class="text-xl font-bold">Com a AOF, você resolve cada um deles:</h3>
+            </div>
+
+            <ul class="mt-6 space-y-4">
+              <li class="rounded-xl border border-white/10 bg-white/5 px-5 py-4">
+                <p class="text-[16px] leading-snug text-white/90">
+                  Entregamos interfaces enxutas e orientadas à tarefa, para decidir e executar sem distrações.
+                </p>
+              </li>
+              <li class="rounded-xl border border-white/10 bg-white/5 px-5 py-4">
+                <p class="text-[16px] leading-snug text-white/90">
+                  Priorizamos clareza e consistência, para que qualquer pessoa entenda e use com segurança.
+                </p>
+              </li>
+              <li class="rounded-xl border border-white/10 bg-white/5 px-5 py-4">
+                <p class="text-[16px] leading-snug text-white/90">
+                  O software nasce a partir do seu fluxo real, refletindo regras e etapas do seu negócio.
+                </p>
+              </li>
+              <li class="rounded-xl border border-white/10 bg-white/5 px-5 py-4">
+                <p class="text-[16px] leading-snug text-white/90">
+                  Você tem retorno no prazo combinado e acompanhamento contínuo até a solução.
+                </p>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="mt-10 flex justify-center">
+          <a href="https://wa.me/5581985206275?text=Desejo%20fazer%20meu%20projeto." target="_blank"
+            class="inline-flex items-center justify-center rounded-[12px] bg-[#2E9C67] px-8 py-3 text-sm font-bold tracking-wide text-white hover:brightness-110 transition">
+            FALE CONOSCO!
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- SISTEMAS QUE ELEVAM -->
+    <section id="sistemas" class="py-20 sm:py-28 bg-black text-white">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <h2 class="text-[50px] font-semibold leading-tight">
+          Sistemas <span class="align-baseline border border-white px-2 py-1 ml-2 mr-2">que elevam</span>
+          o crescimento da sua empresa
+        </h2>
+
+        <div class="mt-10 grid gap-10 lg:grid-cols-2">
+          <!-- Blocos -->
+          <div class="flex flex-col gap-[400px]">
+            <section class="feature-block" data-image="./assets/benefit-1.png">
+              <div class="grid grid-cols-[150px_1fr] gap-8">
+                <div class="text-[20px] font-medium text-[#5A5A5A]">Agilidade</div>
+                <div>
+                  <p class="text-[20px]">Criando sistemas rápidos, escaláveis e assertivos para sua empresa.</p>
+                  <ul class="mt-6">
+                    <li class="flex items-center justify-between py-3 mb-2 border-b border-white/60"><span>Protótipo
+                        funcionando em poucos dias</span><span class="opacity-70">→</span></li>
+                    <li class="flex items-center justify-between py-3 mb-2 border-b border-white/60"><span>Entregas
+                        semanais, sem enrolação</span><span class="opacity-70">→</span></li>
+                    <li class="flex items-center justify-between py-3 mb-2 border-b border-white/60"><span>Telas e
+                        componentes reaproveitáveis</span><span class="opacity-70">→</span></li>
+                    <li class="flex items-center justify-between py-3 mb-2 border-b border-white/60"><span>Integração
+                        rápida com pagamentos e WhatsApp</span><span class="opacity-70">→</span></li>
+                    <li class="flex items-center justify-between py-3 mb-2 border-b border-white/60"><span>Site abre
+                        rápido em qualquer celular</span><span class="opacity-70">→</span></li>
+                  </ul>
+                </div>
+              </div>
+            </section>
+
+            <section class="feature-block" data-image="./assets/benefit-2.png">
+              <div class="grid grid-cols-[150px_1fr] gap-8">
+                <div class="text-[20px] font-medium text-[#5A5A5A]">Impacto</div>
+                <div>
+                  <p class="text-[20px]">Trazendo resultado de verdade e facilitando as decisões do dia a dia.</p>
+                  <ul class="mt-6">
+                    <li class="flex items-center justify-between py-3 mb-2 border-b border-white/60"><span>Números
+                        simples para ver o que está funcionando</span><span class="opacity-70">→</span></li>
+                    <li class="flex items-center justify-between py-3 mb-2 border-b border-white/60"><span>Comparamos
+                        versões e mostramos qual vende mais</span><span class="opacity-70">→</span></li>
+                    <li class="flex items-center justify-between py-3 mb-2 border-b border-white/60"><span>Cadastro e
+                        navegação fáceis para o cliente</span><span class="opacity-70">→</span></li>
+                    <li class="flex items-center justify-between py-3 mb-2 border-b border-white/60"><span>Relatórios
+                        claros para decidir os próximos passos</span><span class="opacity-70">→</span></li>
+                  </ul>
+                </div>
+              </div>
+            </section>
+
+            <section class="feature-block" data-image="./assets/benefit-3.png">
+              <div class="grid grid-cols-[150px_1fr] gap-8">
+                <div class="text-[20px] font-medium text-[#5A5A5A]">Escalar</div>
+                <div>
+                  <p class="text-[20px]">Cresce junto com o seu negócio, sem dor de cabeça.</p>
+                  <ul class="mt-6">
+                    <li class="flex items-center justify-between py-3 mb-2 border-b border-white/60"><span>Pronto para
+                        picos de acesso sem travar</span><span class="opacity-70">→</span></li>
+                    <li class="flex items-center justify-between py-3 mb-2 border-b border-white/60"><span>Tarefas
+                        pesadas rodam em segundo plano</span><span class="opacity-70">→</span></li>
+                    <li class="flex items-center justify-between py-3 mb-2 border-b border-white/60"><span>Avisos quando
+                        os custos fogem do normal</span><span class="opacity-70">→</span></li>
+                    <li class="flex items-center justify-between py-3 mb-2 border-b border-white/60"><span>Cresce por
+                        módulos, sem parar o sistema</span><span class="opacity-70">→</span></li>
+                    <li class="flex items-center justify-between py-3 mb-2 border-b border-white/60"><span>Conteúdo
+                        rápido no Brasil inteiro</span><span class="opacity-70">→</span></li>
+                  </ul>
+                </div>
+              </div>
+            </section>
+          </div>
+
+          <!-- Imagem sticky -->
+          <div class="relative">
+            <div class="lg:sticky lg:top-24">
+              <img id="featureImage" src="./assets/case-office.png" alt="Pré-visualização"
+                class="w-full rounded-[10px] shadow-2xl" loading="lazy">
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DEPOIMENTOS -->
+    <section id="depoimentos"
+      class="py-20 sm:py-24 [background-image:linear-gradient(27deg,rgba(8,8,8,1)_0%,rgba(19,31,86,1)_50%,rgba(8,8,8,1)_100%)]">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 text-white">
+        <h2 class="text-center text-4xl sm:text-5xl font-semibold">
+          O que nossos clientes <span class="text-[#3167FC]">dizem</span>
+        </h2>
+        <p class="mt-3 text-center text-white/70">Resultados reais de empresas que confiaram na nossa metodologia</p>
+
+        <div class="mt-10 grid gap-6 md:grid-cols-3">
+          <!-- Office Cont -->
+          <article class="rounded-xl border border-white/15 bg-white/5 backdrop-blur-sm p-6">
+            <div class="flex items-center gap-3">
+              <img src="./assets/logo-office.jpeg" alt="Office Cont" class="h-8 w-8 rounded-full object-cover">
+              <h3 class="text-sm font-bold tracking-wide">OFFICE CONT</h3>
+            </div>
+            <div class="mt-4 flex items-center gap-1" aria-label="5 estrelas">
+              <!-- 5 stars -->
+              <svg class="h-4 w-4" viewBox="0 0 20 20" fill="#FACC15">
+                <path
+                  d="M9.05 2.927c.3-.921 1.6-.921 1.9 0l1.18 3.63a1 1 0 00.95.69h3.82c.97 0 1.37 1.24.59 1.8l-3.09 2.24a1 1 0 00-.36 1.12l1.18 3.63c.3.92-.76 1.68-1.55 1.12l-3.1-2.24a1 1 0 00-1.18 0l-3.1 2.24c-.79.56-1.85-.2-1.55-1.12l1.18-3.63a1 1 0 00-.36-1.12L2.51 9.047c-.78-.56-.38-1.8.6-1.8h3.82a1 1 0 00.95-.69l1.17-3.63z" />
+              </svg>
+              <svg class="h-4 w-4" viewBox="0 0 20 20" fill="#FACC15">
+                <path
+                  d="M9.05 2.927c.3-.921 1.6-.921 1.9 0l1.18 3.63a1 1 0 00.95.69h3.82c.97 0 1.37 1.24.59 1.8l-3.09 2.24a1 1 0 00-.36 1.12l1.18 3.63c.3.92-.76 1.68-1.55 1.12l-3.1-2.24a1 1 0 00-1.18 0l-3.1 2.24c-.79.56-1.85-.2-1.55-1.12l1.18-3.63a1 1 0 00-.36-1.12L2.51 9.047c-.78-.56-.38-1.8.6-1.8h3.82a1 1 0 00.95-.69l1.17-3.63z" />
+              </svg>
+              <svg class="h-4 w-4" viewBox="0 0 20 20" fill="#FACC15">
+                <path
+                  d="M9.05 2.927c.3-.921 1.6-.921 1.9 0l1.18 3.63a1 1 0 00.95.69h3.82c.97 0 1.37 1.24.59 1.8l-3.09 2.24a1 1 0 00-.36 1.12l1.18 3.63c.3.92-.76 1.68-1.55 1.12l-3.1-2.24a1 1 0 00-1.18 0l-3.1 2.24c-.79.56-1.85-.2-1.55-1.12l1.18-3.63a1 1 0 00-.36-1.12L2.51 9.047c-.78-.56-.38-1.8.6-1.8h3.82a1 1 0 00.95-.69l1.17-3.63z" />
+              </svg>
+              <svg class="h-4 w-4" viewBox="0 0 20 20" fill="#FACC15">
+                <path
+                  d="M9.05 2.927c.3-.921 1.6-.921 1.9 0l1.18 3.63a1 1 0 00.95.69h3.82c.97 0 1.37 1.24.59 1.8l-3.09 2.24a1 1 0 00-.36 1.12l1.18 3.63c.3.92-.76 1.68-1.55 1.12l-3.1-2.24a1 1 0 00-1.18 0l-3.1 2.24c-.79.56-1.85-.2-1.55-1.12l1.18-3.63a1 1 0 00-.36-1.12L2.51 9.047c-.78-.56-.38-1.8.6-1.8h3.82a1 1 0 00.95-.69l1.17-3.63z" />
+              </svg>
+              <svg class="h-4 w-4" viewBox="0 0 20 20" fill="#FACC15">
+                <path
+                  d="M9.05 2.927c.3-.921 1.6-.921 1.9 0l1.18 3.63a1 1 0 00.95.69h3.82c.97 0 1.37 1.24.59 1.8l-3.09 2.24a1 1 0 00-.36 1.12l1.18 3.63c.3.92-.76 1.68-1.55 1.12l-3.1-2.24a1 1 0 00-1.18 0l-3.1 2.24c-.79.56-1.85-.2-1.55-1.12l1.18-3.63a1 1 0 00-.36-1.12L2.51 9.047c-.78-.56-.38-1.8.6-1.8h3.82a1 1 0 00.95-.69l1.17-3.63z" />
+              </svg>
+            </div>
+            <p class="mt-3 text-sm leading-relaxed text-white/80">
+              “Precisávamos passar mais confiança. A nova landing deixou tudo claro e, já na primeira semana,
+              aumentaram os pedidos de orçamento e os contatos pelo WhatsApp. Ficou profissional e direto ao ponto.”
+            </p>
+          </article>
+
+          <!-- Studium -->
+          <article class="rounded-xl border border-white/15 bg-white/5 backdrop-blur-sm p-6">
+            <div class="flex items-center gap-3">
+              <img src="./assets/logo-studium.png" alt="Studium Hamburgueria" class="h-8 w-8 rounded-full object-cover">
+              <h3 class="text-sm font-bold tracking-wide">Studium Hamburgueria</h3>
+            </div>
+            <div class="mt-4 flex items-center gap-1" aria-label="5 estrelas">
+              <svg class="h-4 w-4" viewBox="0 0 20 20" fill="#FACC15">
+                <path
+                  d="M9.05 2.927c.3-.921 1.6-.921 1.9 0l1.18 3.63a1 1 0 00.95.69h3.82c.97 0 1.37 1.24.59 1.8l-3.09 2.24a1 1 0 00-.36 1.12l1.18 3.63c.3.92-.76 1.68-1.55 1.12l-3.1-2.24a1 1 0 00-1.18 0l-3.1 2.24c-.79.56-1.85-.2-1.55-1.12l1.18-3.63a1 1 0 00-.36-1.12L2.51 9.047c-.78-.56-.38-1.8.6-1.8h3.82a1 1 0 00.95-.69l1.17-3.63z" />
+              </svg>
+              <svg class="h-4 w-4" viewBox="0 0 20 20" fill="#FACC15">
+                <path
+                  d="M9.05 2.927c.3-.921 1.6-.921 1.9 0l1.18 3.63a1 1 0 00.95.69h3.82c.97 0 1.37 1.24.59 1.8l-3.09 2.24a1 1 0 00-.36 1.12l1.18 3.63c.3.92-.76 1.68-1.55 1.12l-3.1-2.24a1 1 0 00-1.18 0l-3.1 2.24c-.79.56-1.85-.2-1.55-1.12l1.18-3.63a1 1 0 00-.36-1.12L2.51 9.047c-.78-.56-.38-1.8.6-1.8h3.82a1 1 0 00.95-.69l1.17-3.63z" />
+              </svg>
+              <svg class="h-4 w-4" viewBox="0 0 20 20" fill="#FACC15">
+                <path
+                  d="M9.05 2.927c.3-.921 1.6-.921 1.9 0l1.18 3.63a1 1 0 00.95.69h3.82c.97 0 1.37 1.24.59 1.8l-3.09 2.24a1 1 0 00-.36 1.12l1.18 3.63c.3.92-.76 1.68-1.55 1.12l-3.1-2.24a1 1 0 00-1.18 0l-3.1 2.24c-.79.56-1.85-.2-1.55-1.12l1.18-3.63a1 1 0 00-.36-1.12L2.51 9.047c-.78-.56-.38-1.8.6-1.8h3.82a1 1 0 00.95-.69l1.17-3.63z" />
+              </svg>
+              <svg class="h-4 w-4" viewBox="0 0 20 20" fill="#FACC15">
+                <path
+                  d="M9.05 2.927c.3-.921 1.6-.921 1.9 0l1.18 3.63a1 1 0 00.95.69h3.82c.97 0 1.37 1.24.59 1.8l-3.09 2.24a1 1 0 00-.36 1.12l1.18 3.63c.3.92-.76 1.68-1.55 1.12l-3.1-2.24a1 1 0 00-1.18 0l-3.1 2.24c-.79.56-1.85-.2-1.55-1.12l1.18-3.63a1 1 0 00-.36-1.12L2.51 9.047c-.78-.56-.38-1.8.6-1.8h3.82a1 1 0 00.95-.69l1.17-3.63z" />
+              </svg>
+              <svg class="h-4 w-4" viewBox="0 0 20 20" fill="#FACC15">
+                <path
+                  d="M9.05 2.927c.3-.921 1.6-.921 1.9 0l1.18 3.63a1 1 0 00.95.69h3.82c.97 0 1.37 1.24.59 1.8l-3.09 2.24a1 1 0 00-.36 1.12l1.18 3.63c.3.92-.76 1.68-1.55 1.12l-3.1-2.24a1 1 0 00-1.18 0l-3.1 2.24c-.79.56-1.85-.2-1.55-1.12l1.18-3.63a1 1 0 00-.36-1.12L2.51 9.047c-.78-.56-.38-1.8.6-1.8h3.82a1 1 0 00.95-.69l1.17-3.63z" />
+              </svg>
+            </div>
+            <p class="mt-3 text-sm leading-relaxed text-white/80">
+              “O site traduz a experiência da nossa casa. Cardápio e pedidos ficaram fáceis,
+              e vimos mais mesas vindas do Google. As reservas pelo link também aumentaram.”
+            </p>
+          </article>
+
+          <!-- Só Rações -->
+          <article class="rounded-xl border border-white/15 bg-white/5 backdrop-blur-sm p-6">
+            <div class="flex items-center gap-3">
+              <img src="./assets/logo-soracoescariri.jpeg" alt="Só Rações Cariri"
+                class="h-8 w-8 rounded-full object-cover">
+              <h3 class="text-sm font-bold tracking-wide">Só Rações Cariri</h3>
+            </div>
+            <div class="mt-4 flex items-center gap-1" aria-label="5 estrelas">
+              <svg class="h-4 w-4" viewBox="0 0 20 20" fill="#FACC15">
+                <path
+                  d="M9.05 2.927c.3-.921 1.6-.921 1.9 0l1.18 3.63a1 1 0 00.95.69h3.82c.97 0 1.37 1.24.59 1.8l-3.09 2.24a1 1 0 00-.36 1.12l1.18 3.63c.3.92-.76 1.68-1.55 1.12l-3.1-2.24a1 1 0 00-1.18 0l-3.1 2.24c-.79.56-1.85-.2-1.55-1.12l1.18-3.63a1 1 0 00-.36-1.12L2.51 9.047c-.78-.56-.38-1.8.6-1.8h3.82a1 1 0 00.95-.69l1.17-3.63z" />
+              </svg>
+              <svg class="h-4 w-4" viewBox="0 0 20 20" fill="#FACC15">
+                <path
+                  d="M9.05 2.927c.3-.921 1.6-.921 1.9 0l1.18 3.63a1 1 0 00.95.69h3.82c.97 0 1.37 1.24.59 1.8l-3.09 2.24a1 1 0 00-.36 1.12l1.18 3.63c.3.92-.76 1.68-1.55 1.12l-3.1-2.24a1 1 0 00-1.18 0l-3.1 2.24c-.79.56-1.85-.2-1.55-1.12l1.18-3.63a1 1 0 00-.36-1.12L2.51 9.047c-.78-.56-.38-1.8.6-1.8h3.82a1 1 0 00.95-.69l1.17-3.63z" />
+              </svg>
+              <svg class="h-4 w-4" viewBox="0 0 20 20" fill="#FACC15">
+                <path
+                  d="M9.05 2.927c.3-.921 1.6-.921 1.9 0l1.18 3.63a1 1 0 00.95.69h3.82c.97 0 1.37 1.24.59 1.8l-3.09 2.24a1 1 0 00-.36 1.12l1.18 3.63c.3.92-.76 1.68-1.55 1.12l-3.1-2.24a1 1 0 00-1.18 0l-3.1 2.24c-.79.56-1.85-.2-1.55-1.12l1.18-3.63a1 1 0 00-.36-1.12L2.51 9.047c-.78-.56-.38-1.8.6-1.8h3.82a1 1 0 00.95-.69l1.17-3.63z" />
+              </svg>
+              <svg class="h-4 w-4" viewBox="0 0 20 20" fill="#FACC15">
+                <path
+                  d="M9.05 2.927c.3-.921 1.6-.921 1.9 0l1.18 3.63a1 1 0 00.95.69h3.82c.97 0 1.37 1.24.59 1.8l-3.09 2.24a1 1 0 00-.36 1.12l1.18 3.63c.3.92-.76 1.68-1.55 1.12l-3.1-2.24a1 1 0 00-1.18 0l-3.1 2.24c-.79.56-1.85-.2-1.55-1.12l1.18-3.63a1 1 0 00-.36-1.12L2.51 9.047c-.78-.56-.38-1.8.6-1.8h3.82a1 1 0 00.95-.69l1.17-3.63z" />
+              </svg>
+              <svg class="h-4 w-4" viewBox="0 0 20 20" fill="#FACC15">
+                <path
+                  d="M9.05 2.927c.3-.921 1.6-.921 1.9 0l1.18 3.63a1 1 0 00.95.69h3.82c.97 0 1.37 1.24.59 1.8l-3.09 2.24a1 1 0 00-.36 1.12l1.18 3.63c.3.92-.76 1.68-1.55 1.12l-3.1-2.24a1 1 0 00-1.18 0l-3.1 2.24c-.79.56-1.85-.2-1.55-1.12l1.18-3.63a1 1 0 00-.36-1.12L2.51 9.047c-.78-.56-.38-1.8.6-1.8h3.82a1 1 0 00.95-.69l1.17-3.63z" />
+              </svg>
+            </div>
+            <p class="mt-3 text-sm leading-relaxed text-white/80">
+              “O sistema deixou as vendas e o estoque organizados. Emitimos pedidos mais rápido,
+              reduzimos erros no caixa e ganhamos tempo no atendimento.”
+            </p>
+          </article>
+        </div>
+
+        <div class="mt-10 flex justify-center">
+          <a href="https://wa.me/5581985206275?text=Desejo%20fazer%20meu%20projeto." target="_blank"
+            class="inline-flex items-center justify-center rounded-[12px] bg-[#2E9C67] px-8 py-3 text-sm font-bold tracking-wide text-white hover:brightness-110 transition">
+            QUERO RESULTADOS TAMBÉM!
+          </a>
+        </div>
+      </div>
+    </section>
+
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer
+    class="text-white pt-16 pb-10 [background-image:linear-gradient(198deg,rgba(9,20,46,1)_12%,rgba(8,8,8,1)_100%)]">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <h3 class="text-center text-xl sm:text-2xl font-medium">Conheça todas nossas soluções:</h3>
+
+      <div class="mt-10 grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
+        <div>
+          <h4 class="text-sm font-semibold tracking-wide">Contabilidade</h4>
+          <ul class="mt-3 space-y-2 text-sm text-white/80">
+            <li><a class="hover:text-white" href="#">Sistemas contábeis</a></li>
+            <li><a class="hover:text-white" href="#">Landing page</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="text-sm font-semibold tracking-wide">Advocacia</h4>
+          <ul class="mt-3 space-y-2 text-sm text-white/80">
+            <li><a class="hover:text-white" href="#">Automatização de tarefas</a></li>
+            <li><a class="hover:text-white" href="#">Landing pages</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="text-sm font-semibold tracking-wide">Desenvolvimento</h4>
+          <ul class="mt-3 space-y-2 text-sm text-white/80">
+            <li><a class="hover:text-white" href="#">Site</a></li>
+            <li><a class="hover:text-white" href="#">Landing Page</a></li>
+          </ul>
+        </div>
+
+      </div>
+
+      <hr class="mt-10 border-white/10">
+
+      <div class="mt-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-sm text-white/70">
+        <div class="flex flex-wrap items-center gap-6">
+          <a href="mailto:allofsolutions@gmail.com" class="inline-flex items-center gap-2 hover:text-white">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" class="opacity-80">
+              <path d="M4 7a2 2 0 0 1 2-2h12M4 7v10a2 2 0 0 0 2 2h12M4 7l6 5 6-5M20 7v10a2 2 0 0 1-2 2"
+                stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            allofsolutions@gmail.com
+          </a>
+          <a href="https://wa.me/5581985206275?text=Desejo%20fazer%20meu%20projeto." target="_blank"
+            class="inline-flex items-center gap-2 hover:text-white">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" class="opacity-80">
+              <path
+                d="M22 16.92v2a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.3 19.3 0 0 1-6-6A19.8 19.8 0 0 1 2.08 4.18 2 2 0 0 1 4.06 2h2a2 2 0 0 1 2 1.72"
+                stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            (81) 98520-6275
+          </a>
+          <a href="https://instagram.com/allofsolutions" target="_blank" rel="noopener"
+            class="inline-flex items-center gap-2 hover:text-white">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" class="opacity-80">
+              <rect x="3" y="3" width="18" height="18" rx="4" stroke="currentColor" stroke-width="1.5" />
+              <circle cx="12" cy="12" r="3.5" stroke="currentColor" stroke-width="1.5" />
+              <circle cx="17.5" cy="6.5" r="1" fill="currentColor" />
+            </svg>
+            @allofsolutions
+          </a>
+        </div>
+        <p class="opacity-70">© <span id="year"></span> AOF — AllOfSolutions. Todos os direitos reservados.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./index.js" defer></script>
+
+</body>
+
+</html>
